@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>春雷不及掩耳 - 光復高中多媒體設計系第11屆畢業製作</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    * {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+    
+    .section-min-height {
+      min-height: 500px;
+    }
+    
+    .nav-item {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: #FCD34D;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-item:hover::after,
+    .nav-item.active::after {
+      width: 100%;
+    }
+    
+    .image-placeholder {
+      background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+      border: 2px dashed #D1D5DB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9CA3AF;
+      font-size: 14px;
+      width: 100%;
+      position: relative;
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-in;
+    }
+    
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="h-full smooth-scroll">
+  
+  <div id="app" class="h-full w-full overflow-auto" 
+       style="background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)), url('images/bg_moin.png'); 
+              background-size: cover; 
+              background-position: center; 
+              background-attachment: fixed;">
+    
+    <nav id="navbar" class="sticky top-0 z-50 shadow-lg" style="background-color: #7C3AED;">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <div class="flex-shrink-0">
+            <h1 id="nav-title" class="text-2xl font-black" style="color: #FCD34D;">春雷不及掩耳</h1>
+            <p id="nav-subtitle" class="text-xs" style="color: #FDE68A;">新北市立光復高級中學多媒體設計系第11屆</p>
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a href="#home" class="nav-item px-3 py-2 text-base font-medium" style="color: #FDE68A;" data-section="home">主頁</a>
+            <a href="#projects" class="nav-item px-3 py-2 text-base font-medium" style="color: #FDE68A;" data-section="projects">專題區</a>
+            <a href="#video" class="nav-item px-3 py-2 text-base font-medium" style="color: #FDE68A;" data-section="video">宣傳片區</a>
+            <a href="#team" class="nav-item px-3 py-2 text-base font-medium" style="color: #FDE68A;" data-section="team">人員介紹</a>
+          </div>
+          <button id="mobile-menu-button" class="md:hidden p-2 rounded-md" style="color: #FDE68A;">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-4 px-4">
+        <a href="#home" class="block py-2 px-4 text-base font-medium rounded mb-2" style="color: #FDE68A; background-color: rgba(253, 230, 138, 0.1);" data-section="home">主頁</a>
+        <a href="#projects" class="block py-2 px-4 text-base font-medium rounded mb-2" style="color: #FDE68A; background-color: rgba(253, 230, 138, 0.1);" data-section="projects">專題區</a>
+        <a href="#video" class="block py-2 px-4 text-base font-medium rounded mb-2" style="color: #FDE68A; background-color: rgba(253, 230, 138, 0.1);" data-section="video">宣傳片區</a>
+        <a href="#team" class="block py-2 px-4 text-base font-medium rounded" style="color: #FDE68A; background-color: rgba(253, 230, 138, 0.1);" data-section="team">人員介紹</a>
+      </div>
+    </nav>
+
+    <section id="home" class="section-min-height flex items-center justify-center py-20 px-4">
+      <div class="max-w-5xl mx-auto text-center fade-in">
+        
+        <img src="images/title_main.png" alt="春雷不及掩耳" class="mx-auto mb-6 w-full max-w-4xl h-auto drop-shadow-xl">
+
+        <p id="hero-description" class="text-2xl md:text-3xl font-bold mb-10" style="color: #6B21A8; text-shadow: 1px 1px 0px rgba(255,255,255,0.8);">新北市立光復高級中學多媒體設計系第11屆畢業製作展</p>
+        <div class="flex justify-center gap-4 flex-wrap mb-12">
+          <a href="#projects" class="px-8 py-4 rounded-full text-lg font-bold shadow-lg card-hover" style="background-color: #7C3AED; color: #FCD34D;">查看專題作品</a>
+          <a href="#video" class="px-8 py-4 rounded-full text-lg font-bold shadow-lg card-hover" style="background-color: #FCD34D; color: #7C3AED;">觀看宣傳影片</a>
+        </div>
+        
+        <div class="inline-block p-6 rounded-2xl backdrop-blur-sm" style="background-color: rgba(255, 255, 255, 0.5);">
+            <p id="exhibition-date" class="text-xl md:text-2xl font-medium mb-4" style="color: #7C3AED;">2026年1月7日 - 1月14日</p>
+            <p class="text-xl md:text-2xl font-medium mb-3" style="color: #7C3AED;">1月10日茶會 🍵</p>
+            <p class="text-base md:text-lg font-medium" style="color: #A855F7;">📍 剝皮寮歷史街區演藝廳 · 臺北市萬華區康定路173巷</p>
+        </div>
+        
+        <div class="max-w-4xl mx-auto mt-10 p-8 rounded-2xl shadow-xl" style="background-color: rgba(255, 255, 255, 0.85);">
+          <div class="flex items-center justify-center mb-4">
+            <span class="text-4xl mr-3">⚡</span>
+            <h3 class="text-2xl md:text-3xl font-black" style="color: #7C3AED;">展覽理念</h3>
+            <span class="text-4xl ml-3">⚡</span>
+          </div>
+          <p class="text-base md:text-lg leading-relaxed" style="color: #6B21A8;">春天在既定印象中是萬物復甦的季節，遍地開花。我們與其他人不同，我們不只是如花朵盛開，我們更是像<strong style="color: #7C3AED;">突如其來的春雷</strong>，<strong style="color: #7C3AED;">不鳴則已，一鳴驚人</strong>，使得萬物得以復甦。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section-min-height py-20 px-4">
+      <div class="max-w-7xl mx-auto">
+        <h2 id="projects-title" class="text-5xl font-black text-center mb-12" style="color: #7C3AED; text-shadow: 2px 2px 0px rgba(255,255,255,0.8);">學生專題作品</h2>
+        
+        <div class="flex flex-wrap justify-center gap-8">
+          
+          <div class="group relative rounded-2xl shadow-xl overflow-hidden w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] h-[300px] cursor-pointer">
+            <img src="images/mofu_main.png" alt="MOFU 專題照片" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-purple-900/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+              <h3 class="text-3xl font-bold mb-3 text-yellow-300">MOFU</h3>
+              <p class="text-sm mb-4 text-white leading-relaxed">現代人生活步調加快，我們希望在日常生活中找尋療癒與安全的方式—紓壓玩偶。</p>
+              <div class="mt-auto border-t border-purple-500 pt-3 w-full">
+                <span class="text-xs font-medium text-purple-200">MOFU 組 · 4位成員</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="group relative rounded-2xl shadow-xl overflow-hidden w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] h-[300px] cursor-pointer">
+            <img src="images/GULU.png" alt="GULU 專題照片" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-purple-900/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+              <h3 class="text-3xl font-bold mb-3 text-yellow-300">GULU</h3>
+              <p class="text-sm mb-4 text-white leading-relaxed">「GULU」源自嬰孩吃喝時"咕嚕咕嚕"的聲響，以此延伸到我們製作的產品—兒童餐桌椅。</p>
+              <div class="mt-auto border-t border-purple-500 pt-3 w-full">
+                <span class="text-xs font-medium text-purple-200">GULU 組 · 3位成員</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="group relative rounded-2xl shadow-xl overflow-hidden w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] h-[300px] cursor-pointer">
+            <img src="images/3333.png" alt="山海茶誌 專題照片" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-purple-900/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+              <h3 class="text-3xl font-bold mb-3 text-yellow-300">山海茶誌</h3>
+              <p class="text-sm mb-4 text-white leading-relaxed">以「茶與動物」為核心，從台灣山海獲取靈感，結合自然生態與茶文化。</p>
+              <div class="mt-auto border-t border-purple-500 pt-3 w-full">
+                <span class="text-xs font-medium text-purple-200">山海茶誌組 · 3位成員</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="group relative rounded-2xl shadow-xl overflow-hidden w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] h-[300px] cursor-pointer">
+             <img src="images/4444.png" alt="下車: 專題照片" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+             <div class="absolute inset-0 bg-purple-900/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+               <h3 class="text-3xl font-bold mb-3 text-yellow-300">下車:</h3>
+               <p class="text-sm mb-4 text-white leading-relaxed">[下車]這本旅遊書不僅僅是一趟旅程，更是走上心的道路，每一處都不是終點卻值得駐足。</p>
+               <div class="mt-auto border-t border-purple-500 pt-3 w-full">
+                 <span class="text-xs font-medium text-purple-200">下車: 組 · 4位成員</span>
+               </div>
+             </div>
+          </div>
+
+          <div class="group relative rounded-2xl shadow-xl overflow-hidden w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.33%-1.5rem)] h-[300px] cursor-pointer">
+             <img src="images/37.png" alt="歲時慶語 專題照片" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+             <div class="absolute inset-0 bg-purple-900/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+               <h3 class="text-3xl font-bold mb-3 text-yellow-300">歲時慶語</h3>
+               <p class="text-sm mb-4 text-white leading-relaxed">將節慶的記憶和祝福做成飾品，讓在外鄉打拼的子女們也能勾起家鄉過節的回憶。</p>
+               <div class="mt-auto border-t border-purple-500 pt-3 w-full">
+                 <span class="text-xs font-medium text-purple-200">歲時慶語組 · 4位成員</span>
+               </div>
+             </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="video" class="section-min-height py-20 px-4">
+      <div class="max-w-5xl mx-auto">
+        <h2 id="video-title" class="text-5xl font-black text-center mb-12" style="color: #7C3AED; text-shadow: 2px 2px 0px rgba(255,255,255,0.8);">畢業製作宣傳片</h2>
+        <div class="rounded-2xl shadow-2xl overflow-hidden" style="background-color: #FFFFFF;">
+          <div class="image-placeholder" style="height: 500px;">
+            <div class="text-center">
+              <svg class="w-24 h-24 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" />
+              </svg>
+              <p class="text-xl">宣傳影片區域</p>
+            </div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-3xl font-bold mb-4" style="color: #7C3AED;">春雷不及掩耳 - 第11屆畢業製作展</h3>
+            <p class="text-lg mb-4" style="color: #6B21A8;">這部宣傳片記錄了我們在多媒體設計系三年的學習歷程，從最初的構思到最終的成果展現，每一個鏡頭都凝聚了我們的熱情與創意。</p>
+            <p class="text-base" style="color: #A855F7;">導演：第11屆畢業班 | 時長：5分鐘 | 製作年份：2026</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="section-min-height py-20 px-4">
+      <div class="max-w-7xl mx-auto">
+        <h2 id="team-title" class="text-5xl font-black text-center mb-12" style="color: #7C3AED; text-shadow: 2px 2px 0px rgba(255,255,255,0.8);">製作團隊</h2>
+        
+        <div class="mb-12">
+          <h3 class="text-3xl font-bold text-center mb-8" style="color: #7C3AED; text-shadow: 1px 1px 0px rgba(255,255,255,0.8);">指導老師</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+              <div class="image-placeholder" style="height: 220px;"><span style="font-size: 48px;">👨‍🏫</span></div>
+              <div class="p-6">
+                <h3 class="text-2xl font-bold mb-1" style="color: #7C3AED;">楊喬智</h3>
+                <p class="text-base font-medium mb-2" style="color: #A855F7;">11屆306導師</p>
+              </div>
+            </div>
+            <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+              <div class="image-placeholder" style="height: 220px;"><span style="font-size: 48px;">👩‍🏫</span></div>
+              <div class="p-6">
+                <h3 class="text-2xl font-bold mb-1" style="color: #7C3AED;">尤珮娟</h3>
+                <p class="text-base font-medium mb-2" style="color: #A855F7;">多媒體設計科主任</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-3xl font-bold text-center mb-8" style="color: #7C3AED; text-shadow: 1px 1px 0px rgba(255,255,255,0.8);">11屆306全體學生</h3>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👨‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">林廷俞</h3><p class="text-xs" style="color: #A855F7;">MOFU 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👩‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">許祐詮</h3><p class="text-xs" style="color: #A855F7;">MOFU 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👨‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">簡郁芬</h3><p class="text-xs" style="color: #A855F7;">MOFU 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👩‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">鄭宇翔</h3><p class="text-xs" style="color: #A855F7;">MOFU 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👨‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">鄭淨予</h3><p class="text-xs" style="color: #A855F7;">GULU 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👩‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">周柏宇</h3><p class="text-xs" style="color: #A855F7;">GULU 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👨‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">王畇婷</h3><p class="text-xs" style="color: #A855F7;">GULU 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👩‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">趙予晴</h3><p class="text-xs" style="color: #A855F7;">山海茶誌</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👨‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">李承霖</h3><p class="text-xs" style="color: #A855F7;">山海茶誌</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👩‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">童家圓</h3><p class="text-xs" style="color: #A855F7;">山海茶誌</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👨‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">黃宥閎</h3><p class="text-xs" style="color: #A855F7;">下車: 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👩‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">潘姿穎</h3><p class="text-xs" style="color: #A855F7;">下車: 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👨‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">黃宜柔</h3><p class="text-xs" style="color: #A855F7;">下車: 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👩‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">蔡政軒</h3><p class="text-xs" style="color: #A855F7;">下車: 組</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👨‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">朱琬琪</h3><p class="text-xs" style="color: #A855F7;">歲時慶語</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👩‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">楊舒涵</h3><p class="text-xs" style="color: #A855F7;">歲時慶語</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👨‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">施昱全</h3><p class="text-xs" style="color: #A855F7;">歲時慶語</p></div>
+             </div>
+             <div class="card-hover rounded-2xl shadow-xl overflow-hidden text-center" style="background-color: #FFFFFF;">
+                <div class="image-placeholder" style="height: 150px;"><span style="font-size: 32px;">👩‍🎓</span></div>
+                <div class="p-4"><h3 class="text-lg font-bold mb-1" style="color: #7C3AED;">黃元威</h3><p class="text-xs" style="color: #A855F7;">歲時慶語</p></div>
+             </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-12 px-4" style="background-color: #7C3AED;">
+      <div class="max-w-7xl mx-auto text-center">
+        <h3 class="text-3xl font-black mb-4" style="color: #FCD34D;">春雷不及掩耳</h3>
+        
+        <div class="flex flex-wrap justify-center gap-4 mb-6">
+            <a href="https://www.instagram.com/gfmd11th?igsh=emZsYWU4OXNhbnEz/" target="_blank" class="flex items-center space-x-2 px-6 py-2 rounded-full transition-all hover:bg-white hover:text-purple-600" style="color: #FDE68A; border: 2px solid #FDE68A;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+                    <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.281.11-.705.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.232-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
+                </svg>
+                <span class="font-bold">Instagram</span>
+            </a>
+
+            <a href="https://www.facebook.com/share/1MJYrzWwTb/" target="_blank" class="flex items-center space-x-2 px-6 py-2 rounded-full transition-all hover:bg-white hover:text-purple-600" style="color: #FDE68A; border: 2px solid #FDE68A;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+                    <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+                </svg>
+                <span class="font-bold">Facebook</span>
+            </a>
+        </div>
+
+        <p class="text-base mb-2" style="color: #FDE68A;">新北市立光復高級中學 多媒體設計系第11屆畢業製作</p>
+        <p class="text-sm mb-2" style="color: #FDE68A;">📍 學校地址：新北市板橋區光環路一段7號</p>
+        <p class="text-sm mb-2" style="color: #FDE68A;">🎨 校外展地點：剝皮寮歷史街區演藝廳</p>
+        <p class="text-sm mb-2" style="color: #FDE68A;">📍 展覽地址：臺北市萬華區康定路173巷</p>
+        <p class="text-sm mb-6" style="color: #FDE68A;">🗓️ 展期：2026年1月7日 - 1月14日 | 🍵 茶會：1月10日</p>
+        <p class="text-sm" style="color: #FDE68A;">© 2026 光復高中多媒體設計系第11屆. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    const navLinks = document.querySelectorAll('.nav-item, #mobile-menu a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const sectionId = entry.target.getAttribute('id');
+          document.querySelectorAll('.nav-item').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-section') === sectionId) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('section').forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
